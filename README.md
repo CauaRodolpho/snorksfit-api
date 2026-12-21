@@ -78,6 +78,9 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Supino com halteres | [Topo](assets/supino-com-halteres-1.webp) · [Posição baixa](assets/supino-com-halteres-2.webp) · [Variação](assets/supino-com-halteres-3.webp) | [MP4 quadrado](assets/supino-com-halteres.mp4) |
 | Supino inclinado com halteres | [Posição baixa](assets/supino-inclinado-com-halteres-1.webp) · [Variação](assets/supino-inclinado-com-halteres-2.webp) · [Topo](assets/supino-inclinado-com-halteres-3.webp) | [MP4 quadrado](assets/supino-inclinado-com-halteres.mp4) |
 | Face pull na polia com corda | [Início](assets/face-pull-1.webp) · [Puxada](assets/face-pull-2.webp) · [Final](assets/face-pull-3.webp) | [MP4 quadrado](assets/face-pull.mp4) |
+| Puxada alta com barra | [Início](assets/puxada-alta-com-barra-1.webp) · [Puxada](assets/puxada-alta-com-barra-2.webp) · [Variação](assets/puxada-alta-com-barra-3.webp) | Pendente |
+| Crucifixo com halteres | [Abertura](assets/crucifixo-com-halteres-1.webp) · [Subida](assets/crucifixo-com-halteres-2.webp) · [Fechamento](assets/crucifixo-com-halteres-3.webp) | Pendente |
+| Supino com barra | [Posição baixa](assets/supino-com-barra-1.webp) · [Subida](assets/supino-com-barra-2.webp) · [Topo](assets/supino-com-barra-3.webp) | Pendente |
 | Remada cavalinho | [Início](assets/remada-cavalinho-1.webp) · [Meio](assets/remada-cavalinho-2.webp) · [Final](assets/remada-cavalinho-3.webp) | [MP4 quadrado](assets/remada-cavalinho.mp4) |
 | Remada sentada na máquina | [Início](assets/remada-sentada-na-maquina-1.webp) · [Puxada](assets/remada-sentada-na-maquina-2.webp) · [Final](assets/remada-sentada-na-maquina-3.webp) | Pendente |
 | Remada baixa na polia | [Início](assets/remada-baixa-na-polia-1.webp) · [Puxada](assets/remada-baixa-na-polia-2.webp) · [Final](assets/remada-baixa-na-polia-3.webp) | Pendente |
