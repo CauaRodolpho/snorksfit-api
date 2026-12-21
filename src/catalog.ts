@@ -391,4 +391,25 @@ export const catalog = [
       alt: "Face pull visto de costas com a corda puxada em direção ao rosto e retorno",
     },
   },
+  {
+    id: "elevacao-lateral-com-halteres",
+    name: "Elevação lateral com halteres",
+    englishName: "Dumbbell lateral raise",
+    category: "gym",
+    equipment: ["dumbbell"],
+    primaryMuscles: ["lateral-deltoids"],
+    ...gallery("elevacao-lateral-com-halteres", [
+      ["Halteres ao lado das coxas com os braços abaixados", 1024],
+      ["Braços se abrindo lateralmente durante a subida", 1024],
+      ["Braços abertos com os halteres próximos à altura dos ombros", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/elevacao-lateral-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Elevação lateral dos dois halteres e retorno ao lado das coxas",
+    },
+  },
 ];
