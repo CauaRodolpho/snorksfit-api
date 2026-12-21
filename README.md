@@ -1,0 +1,48 @@
+# SnorksFit API
+
+Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os quatro registros iniciais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
+
+## Executar localmente
+
+Com Node.js 22 ou superior e npm, execute na raiz do projeto
+
+```sh
+npm ci
+npm test
+npm start
+```
+
+Os testes compilam o TypeScript antes de rodar. Para compilar separadamente, use `npm run build`. Abra [Swagger](http://127.0.0.1:3000/docs/) ou consulte [o catálogo](http://127.0.0.1:3000/api/v1/exercises). As variáveis HOST e PORT substituem os valores padrão 127.0.0.1 e 3000.
+
+## Consultas
+
+| GET | Resultado |
+| --- | --- |
+| /health | Estado do serviço |
+| /api/v1/exercises | Total e lista de exercícios |
+| /api/v1/exercises/triceps-corda | Ficha individual pelo ID |
+| /api/v1/exercises?category=home&muscle=triceps | Flexão de braços |
+| /docs/json | Contrato OpenAPI |
+
+Combine `category` (home ou gym), `muscle` e `equipment` pelos códigos presentes no catálogo. O filtro `q` aceita nomes em português e inglês, ignora acentos e distingue exercícios pelo ID. Filtros inválidos geram HTTP 400. Um ID inexistente retorna 404. Buscas sem resultado retornam 200 com lista vazia.
+
+```js
+const response = await fetch('http://127.0.0.1:3000/api/v1/exercises/triceps-corda')
+if (!response.ok) throw new Error(String(response.status))
+const exercise = await response.json()
+console.log(exercise.name)
+```
+
+## Mídia e créditos
+
+O campo `animation` vale `null` em todos os registros. O aplicativo consumidor deve ocultar o player enquanto não houver mídia disponível.
+
+Nos protótipos de animação feitos separadamente com Blender e Python, utilizamos o modelo masculino da biblioteca [ecorche-body 0.3.2](https://www.npmjs.com/package/ecorche-body/v/0.3.2), de Aygun Alp Kagan. A base corporal e os pesos vêm do MakeHuman (CC0). O mapa muscular deriva de Z-Anatomy / BodyParts3D ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Adaptamos poses, roupas, equipamentos e acabamento visual. A biblioteca não é uma dependência da API. Este repositório não distribui os modelos, imagens ou vídeos.
+
+## Desenvolvimento
+
+Cauã Rodolpho definiu a proposta, os exercícios iniciais e a direção visual. O ChatGPT/Codex auxiliou na implementação da API, nos testes e na criação dos protótipos 3D. A licença MIT cobre o código original desta API. Recursos externos mantêm suas licenças.
+
+Para contribuir, adicione um ID único ao catálogo, mantenha a mídia nula nesta etapa e rode os testes antes de abrir um pull request. O fluxo do GitHub Actions repete a verificação em pushes e pull requests.
+
+Próximas etapas incluem ampliar o catálogo, revisar as instruções de execução, integrar PostgreSQL com Prisma e hospedar as animações aprovadas separadamente. Antes da abertura do serviço ao público, configurar limites de requisições e acesso de aplicativos web.
