@@ -370,4 +370,25 @@ export const catalog = [
       alt: "Rosca direta com subida e descida simultânea dos dois halteres",
     },
   },
+  {
+    id: "face-pull",
+    name: "Face pull na polia com corda",
+    englishName: "Cable rope face pull",
+    category: "gym",
+    equipment: ["cable", "rope"],
+    primaryMuscles: ["posterior-deltoids", "trapezius"],
+    ...gallery("face-pull", [
+      ["Braços estendidos segurando a corda da polia alta", 1024],
+      ["Cotovelos começando a abrir durante a puxada", 1024],
+      ["Mãos ao lado do rosto com os cotovelos abertos", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/face-pull/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Face pull visto de costas com a corda puxada em direção ao rosto e retorno",
+    },
+  },
 ];
