@@ -36,6 +36,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       "afundo-com-barra",
       "elevacao-de-pernas-no-banco",
       "puxada-alta-com-triangulo",
+      "remada-cavalinho",
       "rosca-concentrada",
       "triceps-corda",
     ],
@@ -194,4 +195,21 @@ test("galerias e vídeos recuperados dos envios anteriores", async () => {
     assert.equal(video.rawPayload.toString("ascii", 4, 8), "ftyp");
   }
   assert.equal(images.size, 6);
+});
+
+test("remada cavalinho com três posições e vídeo MP4", async () => {
+  const id = "remada-cavalinho";
+  const e = (await api.inject(base + "/" + id)).json();
+  assert.equal(e.images.length, 3);
+  assert.equal(e.image.url, e.images[0].url);
+  const frames = new Set();
+  for (const image of e.images) {
+    const r = await api.inject(image.url);
+    assert.equal(r.headers["content-type"], "image/webp");
+    frames.add(r.rawPayload.toString("base64"));
+  }
+  assert.equal(frames.size, 3);
+  const video = await api.inject({url:e.animation.url,headers:{range:"bytes=0-31"}});
+  assert.equal(video.statusCode, 206);
+  assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
 });

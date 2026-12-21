@@ -205,4 +205,25 @@ export const catalog = [
     ]),
     animation: null,
   },
+  {
+    id: "remada-cavalinho",
+    name: "Remada cavalinho",
+    englishName: "T-bar row",
+    category: "gym",
+    equipment: ["t-bar-row-machine"],
+    primaryMuscles: ["lats", "rhomboids"],
+    ...gallery("remada-cavalinho", [
+      ["Tronco inclinado e braços estendidos segurando a barra", 1024],
+      ["Cotovelos parcialmente flexionados e carga a meia altura", 1024],
+      ["Barra próxima ao abdômen e cotovelos atrás do tronco", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/remada-cavalinho/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Remada cavalinho com elevação da barra até o abdômen e retorno",
+    },
+  },
 ];
