@@ -478,4 +478,31 @@ export const catalog = [
     ]),
     animation: null,
   },
+  {
+    id: "remada-unilateral-com-halter",
+    name: "Remada unilateral com halter",
+    englishName: "One-arm dumbbell row",
+    category: "gym",
+    equipment: ["dumbbell", "bench"],
+    primaryMuscles: ["lats", "rhomboids"],
+    ...gallery("remada-unilateral-com-halter", [
+      ["Mão e joelho apoiados no banco e braço com o halter estendido", 1024],
+      ["Cotovelo flexionado durante a subida do halter", 1024],
+      ["Halter junto à cintura e cotovelo recuado", 1024],
+    ]),
+    animation: null,
+  },
+  {
+    id: "remada-curvada-com-barra",
+    name: "Remada curvada com barra",
+    englishName: "Bent-over barbell row",
+    category: "gym",
+    equipment: ["barbell"],
+    primaryMuscles: ["lats", "rhomboids"],
+    ...gallery("remada-curvada-com-barra", [
+      ["Tronco inclinado e braços estendidos com a barra à frente dos joelhos", 1024],
+      ["Barra próxima ao abdômen com os cotovelos recuados", 1024],
+    ]),
+    animation: null,
+  },
 ];
