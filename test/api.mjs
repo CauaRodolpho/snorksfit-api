@@ -40,6 +40,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       "puxada-alta-com-triangulo",
       "remada-cavalinho",
       "rosca-concentrada",
+      "rosca-direta-com-halteres",
       "rosca-martelo",
       "supino-com-halteres",
       "supino-inclinado-com-halteres",
@@ -222,6 +223,7 @@ test("remada cavalinho com três posições e vídeo MP4", async () => {
   assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
 });
 for (const id of [
+  "rosca-direta-com-halteres",
   "rosca-martelo",
   "supino-inclinado-com-halteres",
   "supino-com-halteres",

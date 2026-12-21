@@ -349,4 +349,25 @@ export const catalog = [
       alt: "Tríceps na polia com a barra reta descendo até as coxas e voltando ao abdômen",
     },
   },
+  {
+    id: "rosca-direta-com-halteres",
+    name: "Rosca direta com halteres",
+    englishName: "Standing dumbbell biceps curl",
+    category: "gym",
+    equipment: ["dumbbell"],
+    primaryMuscles: ["biceps"],
+    ...gallery("rosca-direta-com-halteres", [
+      ["Braços estendidos com os halteres ao lado das coxas", 1024],
+      ["Cotovelos parcialmente flexionados e palmas voltadas para cima", 1024],
+      ["Halteres próximos aos ombros com os cotovelos flexionados", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/rosca-direta-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Rosca direta com subida e descida simultânea dos dois halteres",
+    },
+  },
 ];
