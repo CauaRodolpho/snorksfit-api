@@ -247,4 +247,25 @@ export const catalog = [
       alt: "Supino inclinado com halteres subindo e descendo sobre o peito",
     },
   },
+  {
+    id: "crossover-na-polia",
+    name: "Crossover na polia",
+    englishName: "Cable crossover",
+    category: "gym",
+    equipment: ["cable"],
+    primaryMuscles: ["chest"],
+    ...gallery("crossover-na-polia", [
+      ["Tronco inclinado e braços abertos segurando os puxadores", 1024],
+      ["Puxadores próximos, ainda separados à frente do corpo", 1024],
+      ["Mãos unidas à frente do corpo", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/crossover-na-polia/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Crossover na polia com abertura e fechamento dos braços",
+    },
+  },
 ];
