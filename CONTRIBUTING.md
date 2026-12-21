@@ -12,7 +12,7 @@
 
 ## Mídias
 
-O servidor procura arquivos em `assets/`. A capa avulsa usa `<id>.webp`. Uma galeria usa `<id>-1.png`, `<id>-2.png` e assim por diante. O vídeo usa `<id>.mp4`. Verifique o `.gitignore` e confira os arquivos selecionados com `git status`.
+O servidor procura arquivos em `assets/`. A capa avulsa usa `<id>.webp`. Uma galeria usa `<id>-1.png`, `<id>-2.png` e assim por diante. Para WebP use a mesma numeração e declare os quadros com `gallery` em `src/catalog.ts`. O vídeo usa `<id>.mp4`. Verifique o `.gitignore` e confira os arquivos selecionados com `git status`.
 
 No pull request, informe origem, autorização de distribuição, créditos, uso de IA e eventuais limitações visuais. Identifique quais fases do movimento estão representadas. Não apresente ilustrações como validação profissional.
 

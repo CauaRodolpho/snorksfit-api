@@ -1,51 +1,56 @@
+function gallery(id: string, frames: [string, number][]) {
+  const images = frames.map(([alt, size], index) => ({
+    url: "/api/v1/exercises/" + id + "/images/" + (index + 1),
+    alt,
+    width: size,
+    height: size,
+    mimeType: "image/webp",
+  }));
+  return { images, image: images[0] };
+}
 export const catalog = [
-{
-  "id": "puxada-alta-com-triangulo",
-  "name": "Puxada alta com triângulo",
-  "englishName": "Close-grip lat pulldown",
-  "category": "gym",
-  "equipment": [
-    "cable",
-    "triangle-handle"
-  ],
-  "primaryMuscles": [
-    "lats"
-  ],
-  "image": {
-    "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
-    "alt": "Puxada alta com triângulo com os braços elevados",
-    "width": 1254,
-    "height": 1254
+  {
+    id: "puxada-alta-com-triangulo",
+    name: "Puxada alta com triângulo",
+    englishName: "Close-grip lat pulldown",
+    category: "gym",
+    equipment: ["cable", "triangle-handle"],
+    primaryMuscles: ["lats"],
+    image: {
+      url: "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
+      alt: "Puxada alta com triângulo com os braços elevados",
+      width: 1254,
+      height: 1254,
+    },
+    images: [
+      {
+        url: "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
+        alt: "Puxada alta com triângulo com os braços elevados",
+        width: 1254,
+        height: 1254,
+      },
+      {
+        url: "/api/v1/exercises/puxada-alta-com-triangulo/images/2",
+        alt: "Puxada alta com triângulo com o puxador próximo ao peito, vista 1",
+        width: 1254,
+        height: 1254,
+      },
+      {
+        url: "/api/v1/exercises/puxada-alta-com-triangulo/images/3",
+        alt: "Puxada alta com triângulo com o puxador próximo ao peito, vista 2",
+        width: 1254,
+        height: 1254,
+      },
+    ],
+    animation: {
+      url: "/api/v1/exercises/puxada-alta-com-triangulo/animation",
+      mimeType: "video/mp4",
+      width: 1920,
+      height: 1080,
+      durationSeconds: 4.011,
+      alt: "Animação de puxada alta com triângulo em uma máquina de cabos.",
+    },
   },
-  "images": [
-    {
-      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
-      "alt": "Puxada alta com triângulo com os braços elevados",
-      "width": 1254,
-      "height": 1254
-    },
-    {
-      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/2",
-      "alt": "Puxada alta com triângulo com o puxador próximo ao peito, vista 1",
-      "width": 1254,
-      "height": 1254
-    },
-    {
-      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/3",
-      "alt": "Puxada alta com triângulo com o puxador próximo ao peito, vista 2",
-      "width": 1254,
-      "height": 1254
-    }
-  ],
-  "animation": {
-    "url": "/api/v1/exercises/puxada-alta-com-triangulo/animation",
-    "mimeType": "video/mp4",
-    "width": 1920,
-    "height": 1080,
-    "durationSeconds": 4.011,
-    "alt": "Animação de puxada alta com triângulo em uma máquina de cabos."
-  }
-},
   {
     id: "elevacao-de-pernas-no-banco",
     name: "Elevação de pernas no banco",
@@ -53,7 +58,10 @@ export const catalog = [
     category: "gym",
     equipment: ["bench", "bodyweight"],
     primaryMuscles: ["abs"],
-    image: null,
+    ...gallery("elevacao-de-pernas-no-banco", [
+      ["Pessoa deitada com as pernas estendidas", 1024],
+      ["Pessoa deitada com as pernas elevadas", 1024],
+    ]),
     animation: {
       url: "/api/v1/exercises/elevacao-de-pernas-no-banco/animation",
       mimeType: "video/mp4",
@@ -117,5 +125,52 @@ export const catalog = [
       height: 1024,
     },
     animation: null,
+  },
+
+  {
+    id: "afundo-com-barra",
+    name: "Afundo com barra",
+    englishName: "Barbell lunge",
+    category: "gym",
+    equipment: ["barbell"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    image: {
+      url: "/api/v1/exercises/afundo-com-barra/image",
+      alt: "Afundo com a barra nos ombros e o joelho traseiro próximo ao chão",
+      width: 1024,
+      height: 1024,
+    },
+    animation: null,
+  },
+  {
+    id: "elevacao-frontal-com-halteres",
+    name: "Elevação frontal com halteres",
+    englishName: "Dumbbell front raise",
+    category: "gym",
+    equipment: ["dumbbell"],
+    primaryMuscles: ["anterior-deltoids"],
+    ...gallery("elevacao-frontal-com-halteres", [
+      ["Halteres ao lado do corpo", 1254],
+      ["Halteres à frente das coxas", 1024],
+      ["Halteres elevados à altura dos ombros", 1024],
+    ]),
+    animation: null,
+  },
+  {
+    id: "rosca-concentrada",
+    name: "Rosca concentrada",
+    englishName: "Concentration curl",
+    category: "gym",
+    equipment: ["dumbbell"],
+    primaryMuscles: ["biceps"],
+    image: null,
+    animation: {
+      url: "/api/v1/exercises/rosca-concentrada/animation",
+      alt: "Flexão do cotovelo com um halter e braço apoiado na coxa",
+      mimeType: "video/mp4",
+      width: 1280,
+      height: 720,
+      durationSeconds: 4,
+    },
   },
 ];

@@ -6,6 +6,16 @@ import { catalog } from "./catalog.js";
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 const filter = { type: "string", minLength: 1, maxLength: 80 };
+async function galleryFile(id: string, index: number, image: object) {
+  const webp = "mimeType" in image && image.mimeType === "image/webp";
+  const ext = webp ? "webp" : "png";
+  return {
+    type: "image/" + ext,
+    bytes: await readFile(
+      new URL("../assets/" + id + "-" + index + "." + ext, import.meta.url),
+    ),
+  };
+}
 export async function buildApp() {
   const api = Fastify({ ajv: { customOptions: { removeAdditional: false } } });
   await api.register(swagger, {
@@ -79,8 +89,13 @@ export async function buildApp() {
       const exercise = catalog.find((e) => e.id === req.params.id);
       if (!exercise?.image)
         return reply.code(404).send({ error: "Imagem indisponível" });
-      if ('images' in exercise && exercise.images)
-        return reply.type('image/png').header('Cache-Control', 'public, max-age=3600').send(await readFile(new URL('../assets/' + exercise.id + '-1.png', import.meta.url)));
+      if ("images" in exercise && exercise.images) {
+        const file = await galleryFile(exercise.id, 1, exercise.images[1 - 1]);
+        return reply
+          .type(file.type)
+          .header("Cache-Control", "public, max-age=3600")
+          .send(file.bytes);
+      }
       const bytes = await readFile(
         new URL("../assets/" + exercise.id + ".webp", import.meta.url),
       );
@@ -92,15 +107,35 @@ export async function buildApp() {
   );
   api.get<{ Params: { id: string; index: string } }>(
     "/api/v1/exercises/:id/images/:index",
-    { schema: { summary: "Imagem da galeria do exercício", produces: ["image/png"] } },
+    {
+      schema: {
+        summary: "Imagem da galeria do exercício",
+        produces: ["image/png", "image/webp"],
+      },
+    },
     async (req, reply) => {
-      const exercise = catalog.find(e => e.id === req.params.id);
-      if (!exercise || !('images' in exercise) || !exercise.images || !/^[1-9]\d*$/.test(req.params.index))
-        return reply.code(404).send({ error: 'Imagem indisponível' });
+      const exercise = catalog.find((e) => e.id === req.params.id);
+      if (
+        !exercise ||
+        !("images" in exercise) ||
+        !exercise.images ||
+        !/^[1-9]\d*$/.test(req.params.index)
+      )
+        return reply.code(404).send({ error: "Imagem indisponível" });
       const index = Number(req.params.index);
       if (!Number.isSafeInteger(index) || index > exercise.images.length)
-        return reply.code(404).send({ error: 'Imagem indisponível' });
-      return reply.type('image/png').header('Cache-Control', 'public, max-age=3600').send(await readFile(new URL('../assets/' + exercise.id + '-' + index + '.png', import.meta.url)));
+        return reply.code(404).send({ error: "Imagem indisponível" });
+      {
+        const file = await galleryFile(
+          exercise.id,
+          index,
+          exercise.images[index - 1],
+        );
+        return reply
+          .type(file.type)
+          .header("Cache-Control", "public, max-age=3600")
+          .send(file.bytes);
+      }
     },
   );
   api.get<{ Params: { id: string } }>(
@@ -110,19 +145,42 @@ export async function buildApp() {
       const exercise = catalog.find((e) => e.id === req.params.id);
       if (!exercise?.animation)
         return reply.code(404).send({ error: "Animação indisponível" });
-      const bytes = await readFile(new URL("../assets/" + exercise.id + ".mp4", import.meta.url));
-      reply.header("Accept-Ranges", "bytes").header("Cache-Control", "public, max-age=3600");
+      const bytes = await readFile(
+        new URL("../assets/" + exercise.id + ".mp4", import.meta.url),
+      );
+      reply
+        .header("Accept-Ranges", "bytes")
+        .header("Cache-Control", "public, max-age=3600");
       const range = req.headers.range;
       if (range) {
         const match = /^bytes=(\d*)-(\d*)$/.exec(range);
-        let start = 0, end = bytes.length - 1;
+        let start = 0,
+          end = bytes.length - 1;
         if (!match || (!match[1] && !match[2]))
-          return reply.code(416).header("Content-Range", `bytes */${bytes.length}`).send();
+          return reply
+            .code(416)
+            .header("Content-Range", `bytes */${bytes.length}`)
+            .send();
         if (!match[1]) start = Math.max(0, bytes.length - Number(match[2]));
-        else { start = Number(match[1]); if (match[2]) end = Math.min(Number(match[2]), end); }
-        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= bytes.length)
-          return reply.code(416).header("Content-Range", `bytes */${bytes.length}`).send();
-        return reply.code(206).type("video/mp4").header("Content-Range", `bytes ${start}-${end}/${bytes.length}`).send(bytes.subarray(start, end + 1));
+        else {
+          start = Number(match[1]);
+          if (match[2]) end = Math.min(Number(match[2]), end);
+        }
+        if (
+          !Number.isSafeInteger(start) ||
+          !Number.isSafeInteger(end) ||
+          start > end ||
+          start >= bytes.length
+        )
+          return reply
+            .code(416)
+            .header("Content-Range", `bytes */${bytes.length}`)
+            .send();
+        return reply
+          .code(206)
+          .type("video/mp4")
+          .header("Content-Range", `bytes ${start}-${end}/${bytes.length}`)
+          .send(bytes.subarray(start, end + 1));
       }
       return reply.type("video/mp4").send(bytes);
     },

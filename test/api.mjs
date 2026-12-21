@@ -27,25 +27,52 @@ test("filtros combinados e busca sem acentos", async () =>
   ));
 test("animação cadastrada e demais exercícios sem mídia inventada", async () => {
   const { items } = (await api.inject(base)).json();
-  assert.deepEqual(items.filter(e => e.animation !== null).map(e=>e.id).sort(), ['elevacao-de-pernas-no-banco', 'puxada-alta-com-triangulo']);
+  assert.deepEqual(
+    items
+      .filter((e) => e.animation !== null)
+      .map((e) => e.id)
+      .sort(),
+    [
+      "elevacao-de-pernas-no-banco",
+      "puxada-alta-com-triangulo",
+      "rosca-concentrada",
+    ],
+  );
 });
 
 test("vídeo MP4, range e animação ausente", async () => {
-  const entry = (await api.inject(base + '/elevacao-de-pernas-no-banco')).json();
+  const entry = (
+    await api.inject(base + "/elevacao-de-pernas-no-banco")
+  ).json();
   assert.equal(entry.animation.width, 1280);
   const video = await api.inject(entry.animation.url);
   assert.equal(video.statusCode, 200);
-  assert.equal(video.headers['content-type'], 'video/mp4');
-  assert.equal(video.rawPayload.toString('ascii', 4, 8), 'ftyp');
-  const part = await api.inject({url: entry.animation.url, headers: {range:'bytes=0-31'}});
+  assert.equal(video.headers["content-type"], "video/mp4");
+  assert.equal(video.rawPayload.toString("ascii", 4, 8), "ftyp");
+  const part = await api.inject({
+    url: entry.animation.url,
+    headers: { range: "bytes=0-31" },
+  });
   assert.equal(part.statusCode, 206);
-  assert.deepEqual(part.rawPayload, video.rawPayload.subarray(0,32));
-  const suffix = await api.inject({url: entry.animation.url, headers: {range:'bytes=-32'}});
+  assert.deepEqual(part.rawPayload, video.rawPayload.subarray(0, 32));
+  const suffix = await api.inject({
+    url: entry.animation.url,
+    headers: { range: "bytes=-32" },
+  });
   assert.deepEqual(suffix.rawPayload, video.rawPayload.subarray(-32));
-  for (const range of ['bytes=999999999-', 'bytes=20-10', 'bytes=-0', 'bytes=0-2,5-7'])
-    assert.equal((await api.inject({url:entry.animation.url,headers:{range}})).statusCode,416);
-  assert.equal((await api.inject(base + '/flexao/animation')).statusCode,404);
-  assert.equal((await api.inject(base + '/unknown/animation')).statusCode,404);
+  for (const range of [
+    "bytes=999999999-",
+    "bytes=20-10",
+    "bytes=-0",
+    "bytes=0-2,5-7",
+  ])
+    assert.equal(
+      (await api.inject({ url: entry.animation.url, headers: { range } }))
+        .statusCode,
+      416,
+    );
+  assert.equal((await api.inject(base + "/flexao/animation")).statusCode, 404);
+  assert.equal((await api.inject(base + "/unknown/animation")).statusCode, 404);
 });
 test("ilustração do agachamento com barra", async () => {
   const entry = (await api.inject(base + "/agachamento-com-barra")).json();
@@ -65,14 +92,75 @@ test("agachamento livre continua sem imagem", async () => {
   );
 });
 
-test('puxada: galeria PNG, filtros, vídeo e índice inválido', async () => {
-  const entry=(await api.inject(base+'/puxada-alta-com-triangulo')).json();
-  assert.equal(entry.images.length,3);
-  for(const image of entry.images){const r=await api.inject(image.url);assert.equal(r.statusCode,200);assert.equal(r.headers['content-type'],'image/png');assert.equal(r.rawPayload.subarray(1,4).toString(),'PNG');assert.equal(r.rawPayload.readUInt32BE(16),image.width);assert.equal(r.rawPayload.readUInt32BE(20),image.height);}
-  const principal=await api.inject(base+'/puxada-alta-com-triangulo/image');assert.deepEqual(principal.rawPayload,(await api.inject(entry.images[0].url)).rawPayload);
-  const video=await api.inject(entry.animation.url);assert.equal(video.statusCode,200);assert.equal(video.headers['content-type'],'video/mp4');assert.equal(video.rawPayload.toString('ascii',4,8),'ftyp');
-  const part=await api.inject({url:entry.animation.url,headers:{range:'bytes=0-31'}});assert.equal(part.statusCode,206);assert.deepEqual(part.rawPayload,video.rawPayload.subarray(0,32));
-  for(const index of ['0','4','1.5','999999999999999999999'])assert.equal((await api.inject(base+'/puxada-alta-com-triangulo/images/'+index)).statusCode,404);
-  assert.equal((await api.inject(base+'/flexao/images/1')).statusCode,404);
-  assert.deepEqual((await api.inject(base+'?q=puxada&muscle=lats&equipment=triangle-handle')).json().items.map(e=>e.id),[entry.id]);
+test("puxada: galeria PNG, filtros, vídeo e índice inválido", async () => {
+  const entry = (await api.inject(base + "/puxada-alta-com-triangulo")).json();
+  assert.equal(entry.images.length, 3);
+  for (const image of entry.images) {
+    const r = await api.inject(image.url);
+    assert.equal(r.statusCode, 200);
+    assert.equal(r.headers["content-type"], "image/png");
+    assert.equal(r.rawPayload.subarray(1, 4).toString(), "PNG");
+    assert.equal(r.rawPayload.readUInt32BE(16), image.width);
+    assert.equal(r.rawPayload.readUInt32BE(20), image.height);
+  }
+  const principal = await api.inject(base + "/puxada-alta-com-triangulo/image");
+  assert.deepEqual(
+    principal.rawPayload,
+    (await api.inject(entry.images[0].url)).rawPayload,
+  );
+  const video = await api.inject(entry.animation.url);
+  assert.equal(video.statusCode, 200);
+  assert.equal(video.headers["content-type"], "video/mp4");
+  assert.equal(video.rawPayload.toString("ascii", 4, 8), "ftyp");
+  const part = await api.inject({
+    url: entry.animation.url,
+    headers: { range: "bytes=0-31" },
+  });
+  assert.equal(part.statusCode, 206);
+  assert.deepEqual(part.rawPayload, video.rawPayload.subarray(0, 32));
+  for (const index of ["0", "4", "1.5", "999999999999999999999"])
+    assert.equal(
+      (await api.inject(base + "/puxada-alta-com-triangulo/images/" + index))
+        .statusCode,
+      404,
+    );
+  assert.equal((await api.inject(base + "/flexao/images/1")).statusCode, 404);
+  assert.deepEqual(
+    (await api.inject(base + "?q=puxada&muscle=lats&equipment=triangle-handle"))
+      .json()
+      .items.map((e) => e.id),
+    [entry.id],
+  );
+});
+test("galerias WebP e afundo sem arquivos repetidos", async () => {
+  const seen = new Set();
+  for (const [id, count] of [
+    ["afundo-com-barra", 1],
+    ["elevacao-de-pernas-no-banco", 2],
+    ["elevacao-frontal-com-halteres", 3],
+  ]) {
+    const exercise = (await api.inject(base + "/" + id)).json();
+    const frames = exercise.images ?? [exercise.image];
+    assert.equal(frames.length, count);
+    for (const frame of frames) {
+      const r = await api.inject(frame.url);
+      assert.equal(r.headers["content-type"], "image/webp");
+      assert.equal(r.rawPayload.toString("ascii", 8, 12), "WEBP");
+      seen.add(r.rawPayload.toString("base64"));
+    }
+    assert.deepEqual(
+      (await api.inject(base + "/" + id + "/image")).rawPayload,
+      (await api.inject(frames[0].url)).rawPayload,
+    );
+  }
+  assert.equal(seen.size, 6);
+});
+test("rosca concentrada permite busca parcial", async () => {
+  const e = (await api.inject(base + "/rosca-concentrada")).json();
+  const part = await api.inject({
+    url: e.animation.url,
+    headers: { range: "bytes=0-31" },
+  });
+  assert.equal(part.statusCode, 206);
+  assert.equal(part.rawPayload.toString("ascii", 4, 8), "ftyp");
 });

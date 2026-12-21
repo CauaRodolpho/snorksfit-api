@@ -10,7 +10,7 @@ Todas as rotas abaixo aceitam GET. A origem local padrão é `http://127.0.0.1:3
 | `/api/v1/exercises` | JSON com `total` e `items` |
 | `/api/v1/exercises/:id` | Ficha individual |
 | `/api/v1/exercises/:id/image` | Imagem principal em PNG ou WebP |
-| `/api/v1/exercises/:id/images/:index` | PNG da galeria, a partir do índice 1 |
+| `/api/v1/exercises/:id/images/:index` | PNG ou WebP da galeria, a partir do índice 1 |
 | `/api/v1/exercises/:id/animation` | Vídeo MP4 |
 
 ## Encontrar um exercício
