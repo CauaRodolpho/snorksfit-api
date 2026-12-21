@@ -78,8 +78,19 @@ export const catalog = [
     category: "gym",
     equipment: ["cable", "rope"],
     primaryMuscles: ["triceps"],
-    image: null,
-    animation: null,
+    ...gallery("triceps-corda", [
+      ["Cotovelos flexionados com as mãos próximas ao tronco", 1024],
+      ["Corda descendo até a cintura", 1024],
+      ["Braços estendidos e pontas da corda afastadas", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/triceps-corda/animation",
+      mimeType: "video/mp4",
+      width: 720,
+      height: 720,
+      durationSeconds: 4,
+      alt: "Extensão dos cotovelos com abertura da corda e retorno",
+    },
   },
   {
     id: "rosca-martelo",
@@ -140,7 +151,14 @@ export const catalog = [
       width: 1024,
       height: 1024,
     },
-    animation: null,
+    animation: {
+      url: "/api/v1/exercises/afundo-com-barra/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Afundo com barra nos ombros e retorno em reprodução invertida",
+    },
   },
   {
     id: "elevacao-frontal-com-halteres",
@@ -172,5 +190,19 @@ export const catalog = [
       height: 720,
       durationSeconds: 4,
     },
+  },
+
+  {
+    id: "abdominal-na-polia",
+    name: "Abdominal na polia",
+    englishName: "Cable crunch",
+    category: "gym",
+    equipment: ["cable", "rope"],
+    primaryMuscles: ["abs"],
+    ...gallery("abdominal-na-polia", [
+      ["Tronco inclinado com as mãos ao lado da cabeça", 1024],
+      ["Tronco flexionado em direção às coxas", 1024],
+    ]),
+    animation: null,
   },
 ];

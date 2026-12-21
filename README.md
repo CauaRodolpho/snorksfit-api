@@ -66,3 +66,13 @@ O comando `npm test` compila e testa. Para compilar separadamente, use `npm run 
 Cauã Rodolpho definiu a proposta, os exercícios iniciais e a direção visual. O ChatGPT/Codex auxiliou no desenvolvimento, nos testes e nos protótipos 3D. A [licença MIT](LICENSE) cobre o código original da API. As imagens e os vídeos fornecidos por Cauã têm condições de uso próprias. Confirme as permissões antes de redistribuí-los.
 
 Nos protótipos de animação feitos separadamente com Blender e Python, utilizamos o modelo masculino da biblioteca [ecorche-body 0.3.2](https://www.npmjs.com/package/ecorche-body/v/0.3.2), de Aygun Alp Kagan. A base corporal e os pesos vêm do MakeHuman (CC0). O mapa muscular deriva de Z-Anatomy / BodyParts3D ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Adaptamos poses, roupas, equipamentos e acabamento visual. A biblioteca não é uma dependência da API. Os modelos e vídeos desses protótipos permanecem fora do repositório.
+
+## Sequências de movimento
+
+| Exercício | Imagens | Vídeo |
+| --- | --- | --- |
+| Tríceps corda | [Início](assets/triceps-corda-1.webp) · [Meio](assets/triceps-corda-2.webp) · [Final](assets/triceps-corda-3.webp) | [MP4 quadrado](assets/triceps-corda.mp4) |
+| Afundo com barra | [Posição baixa](assets/afundo-com-barra.webp) | [MP4 quadrado](assets/afundo-com-barra.mp4) |
+| Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
+
+Cauã forneceu as ilustrações e os vídeos. O vídeo de tríceps foi gerado com Gemini. Os dois vídeos quadrados têm quatro segundos e não incluem áudio. No afundo, a volta reproduz a descida em sentido inverso para completar o ciclo. As imagens do abdominal não mostram o assento.

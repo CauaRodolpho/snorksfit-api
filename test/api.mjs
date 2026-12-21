@@ -33,9 +33,11 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       .map((e) => e.id)
       .sort(),
     [
+      "afundo-com-barra",
       "elevacao-de-pernas-no-banco",
       "puxada-alta-com-triangulo",
       "rosca-concentrada",
+      "triceps-corda",
     ],
   );
 });
@@ -163,4 +165,33 @@ test("rosca concentrada permite busca parcial", async () => {
   });
   assert.equal(part.statusCode, 206);
   assert.equal(part.rawPayload.toString("ascii", 4, 8), "ftyp");
+});
+test("galerias e vídeos recuperados dos envios anteriores", async () => {
+  const images = new Set();
+  for (const [id, count, width] of [
+    ["triceps-corda", 3, 720],
+    ["afundo-com-barra", 1, 1080],
+    ["abdominal-na-polia", 2, null],
+  ]) {
+    const e = (await api.inject(base + "/" + id)).json();
+    const frames = e.images ?? [e.image];
+    assert.equal(frames.length, count);
+    for (const frame of frames) {
+      const r = await api.inject(frame.url);
+      assert.equal(r.headers["content-type"], "image/webp");
+      images.add(r.rawPayload.toString("base64"));
+    }
+    if (!width) {
+      assert.equal(e.animation, null);
+      continue;
+    }
+    assert.equal(e.animation.width, width);
+    const video = await api.inject({
+      url: e.animation.url,
+      headers: { range: "bytes=0-31" },
+    });
+    assert.equal(video.statusCode, 206);
+    assert.equal(video.rawPayload.toString("ascii", 4, 8), "ftyp");
+  }
+  assert.equal(images.size, 6);
 });
