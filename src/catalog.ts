@@ -1,5 +1,22 @@
 export const catalog = [
   {
+    id: "elevacao-de-pernas-no-banco",
+    name: "Elevação de pernas no banco",
+    englishName: "Lying leg raise on bench",
+    category: "gym",
+    equipment: ["bench", "bodyweight"],
+    primaryMuscles: ["abs"],
+    image: null,
+    animation: {
+      url: "/api/v1/exercises/elevacao-de-pernas-no-banco/animation",
+      mimeType: "video/mp4",
+      width: 1280,
+      height: 720,
+      durationSeconds: 4.032,
+      alt: "Animação de uma figura deitada elevando e abaixando as pernas; o banco não está visível.",
+    },
+  },
+  {
     id: "triceps-corda",
     name: "Tríceps corda",
     englishName: "Rope pushdown",

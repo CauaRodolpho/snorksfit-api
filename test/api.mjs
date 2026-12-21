@@ -25,9 +25,28 @@ test("filtros combinados e busca sem acentos", async () =>
       .items.map((x) => x.id),
     ["flexao"],
   ));
-test("sem animações", async () => {
+test("animação cadastrada e demais exercícios sem mídia inventada", async () => {
   const { items } = (await api.inject(base)).json();
-  assert.ok(items.length > 0 && items.every((e) => e.animation === null));
+  assert.equal(items.filter(e => e.animation !== null).length, 1);
+  assert.equal(items.find(e => e.animation)?.id, 'elevacao-de-pernas-no-banco');
+});
+
+test("vídeo MP4, range e animação ausente", async () => {
+  const entry = (await api.inject(base + '/elevacao-de-pernas-no-banco')).json();
+  assert.equal(entry.animation.width, 1280);
+  const video = await api.inject(entry.animation.url);
+  assert.equal(video.statusCode, 200);
+  assert.equal(video.headers['content-type'], 'video/mp4');
+  assert.equal(video.rawPayload.toString('ascii', 4, 8), 'ftyp');
+  const part = await api.inject({url: entry.animation.url, headers: {range:'bytes=0-31'}});
+  assert.equal(part.statusCode, 206);
+  assert.deepEqual(part.rawPayload, video.rawPayload.subarray(0,32));
+  const suffix = await api.inject({url: entry.animation.url, headers: {range:'bytes=-32'}});
+  assert.deepEqual(suffix.rawPayload, video.rawPayload.subarray(-32));
+  for (const range of ['bytes=999999999-', 'bytes=20-10', 'bytes=-0', 'bytes=0-2,5-7'])
+    assert.equal((await api.inject({url:entry.animation.url,headers:{range}})).statusCode,416);
+  assert.equal((await api.inject(base + '/flexao/animation')).statusCode,404);
+  assert.equal((await api.inject(base + '/unknown/animation')).statusCode,404);
 });
 test("ilustração do agachamento com barra", async () => {
   const entry = (await api.inject(base + "/agachamento-com-barra")).json();

@@ -1,6 +1,6 @@
 # SnorksFit API
 
-Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os cinco registros iniciais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
+Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os seis registros atuais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
 
 ## Executar localmente
 
@@ -35,7 +35,7 @@ console.log(exercise.name)
 
 ## Mídia e créditos
 
-O campo `animation` vale `null` em todos os registros. O aplicativo consumidor deve ocultar o player enquanto não houver mídia disponível.
+O campo `animation` pode conter uma URL relativa à origem da API, `mimeType`, dimensões, duração e descrição. Quando for `null`, o consumidor deve ocultar o player.
 
 Nos protótipos de animação feitos separadamente com Blender e Python, utilizamos o modelo masculino da biblioteca [ecorche-body 0.3.2](https://www.npmjs.com/package/ecorche-body/v/0.3.2), de Aygun Alp Kagan. A base corporal e os pesos vêm do MakeHuman (CC0). O mapa muscular deriva de Z-Anatomy / BodyParts3D ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Adaptamos poses, roupas, equipamentos e acabamento visual. A biblioteca não é uma dependência da API. Os modelos e vídeos desses protótipos permanecem fora do repositório.
 
@@ -54,3 +54,9 @@ Próximas etapas incluem ampliar o catálogo, revisar as instruções de execuç
 Ilustração fornecida por Cauã Rodolpho. A licença MIT do código não abrange essa imagem. A ficha mostra a posição inicial do exercício. Para manter as proporções, exiba a imagem inteira em um quadro quadrado usando `object-fit: contain`.
 
 A listagem e a ficha individual retornam `image` com URL relativa à origem da API, texto alternativo, largura e altura. Quando esse campo for nulo, oculte a ilustração. Para consultar o arquivo diretamente, use `GET /api/v1/exercises/agachamento-com-barra/image`. Ao instalar a API, preserve a pasta assets ao lado de dist.
+
+## Elevação de pernas no banco
+
+Vídeo MP4 fornecido por Cauã Rodolpho: 1280×720, aproximadamente 4 segundos. O banco não aparece na animação; o nome segue o arquivo enviado. A inclusão é ilustrativa e não constitui revisão profissional da execução. A licença MIT do código não abrange automaticamente este vídeo.
+
+Ficha: `GET /api/v1/exercises/elevacao-de-pernas-no-banco`. Vídeo: `GET /api/v1/exercises/elevacao-de-pernas-no-banco/animation`. O endpoint aceita Range para reprodução e busca. Preserve `assets` junto de `dist` ao publicar. No consumidor, use `<video controls playsinline preload="metadata">` e resolva a URL em relação à origem da API.

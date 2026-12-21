@@ -11,3 +11,4 @@ dist/
 *.blend*
 *.glb
 !assets/*.webp
+!assets/elevacao-de-pernas-no-banco.mp4

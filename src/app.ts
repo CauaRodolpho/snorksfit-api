@@ -88,5 +88,29 @@ export async function buildApp() {
         .send(bytes);
     },
   );
+  api.get<{ Params: { id: string } }>(
+    "/api/v1/exercises/:id/animation",
+    { schema: { summary: "Vídeo MP4 do exercício", produces: ["video/mp4"] } },
+    async (req, reply) => {
+      const exercise = catalog.find((e) => e.id === req.params.id);
+      if (!exercise?.animation)
+        return reply.code(404).send({ error: "Animação indisponível" });
+      const bytes = await readFile(new URL("../assets/" + exercise.id + ".mp4", import.meta.url));
+      reply.header("Accept-Ranges", "bytes").header("Cache-Control", "public, max-age=3600");
+      const range = req.headers.range;
+      if (range) {
+        const match = /^bytes=(\d*)-(\d*)$/.exec(range);
+        let start = 0, end = bytes.length - 1;
+        if (!match || (!match[1] && !match[2]))
+          return reply.code(416).header("Content-Range", `bytes */${bytes.length}`).send();
+        if (!match[1]) start = Math.max(0, bytes.length - Number(match[2]));
+        else { start = Number(match[1]); if (match[2]) end = Math.min(Number(match[2]), end); }
+        if (!Number.isSafeInteger(start) || !Number.isSafeInteger(end) || start > end || start >= bytes.length)
+          return reply.code(416).header("Content-Range", `bytes */${bytes.length}`).send();
+        return reply.code(206).type("video/mp4").header("Content-Range", `bytes ${start}-${end}/${bytes.length}`).send(bytes.subarray(start, end + 1));
+      }
+      return reply.type("video/mp4").send(bytes);
+    },
+  );
   return api;
 }
