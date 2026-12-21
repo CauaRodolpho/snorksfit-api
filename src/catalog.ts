@@ -280,6 +280,13 @@ export const catalog = [
       ["Cotovelos parcialmente flexionados durante a descida do halter", 1024],
       ["Cotovelos flexionados com o halter atrás da cabeça", 1024],
     ]),
-    animation: null,
+    animation: {
+      url: "/api/v1/exercises/triceps-frances-sentado/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Tríceps francês sentado com o halter descendo atrás da cabeça e voltando ao alto",
+    },
   },
 ];

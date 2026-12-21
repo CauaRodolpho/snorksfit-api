@@ -41,6 +41,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       "rosca-concentrada",
       "supino-inclinado-com-halteres",
       "triceps-corda",
+      "triceps-frances-sentado",
     ],
   );
 });
@@ -247,4 +248,18 @@ test("crossover na polia com três posições e vídeo MP4", async () => {
   const video = await api.inject({url:e.animation.url,headers:{range:"bytes=0-31"}});
   assert.equal(video.statusCode, 206);
   assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
+});
+
+test("tríceps francês mantém a galeria e serve o vídeo por intervalo", async () => {
+  const path = base + "/triceps-frances-sentado";
+  const exercise = (await api.inject(path)).json();
+  assert.equal(exercise.images.length, 3);
+  assert.equal(exercise.animation.url, path + "/animation");
+  const video = await api.inject({
+    url: exercise.animation.url,
+    headers: { range: "bytes=0-31" },
+  });
+  assert.equal(video.statusCode, 206);
+  assert.equal(video.headers["content-type"], "video/mp4");
+  assert.equal(video.rawPayload.toString("ascii", 4, 8), "ftyp");
 });
