@@ -95,15 +95,15 @@ test("ilustração do agachamento com barra", async () => {
   assert.equal(image.headers["content-type"], "image/webp");
   assert.equal(image.rawPayload.toString("ascii", 8, 12), "WEBP");
 });
-test("agachamento livre continua sem imagem", async () => {
-  assert.equal(
-    (await api.inject(base + "/agachamento-livre")).json().image,
-    null,
-  );
-  assert.equal(
-    (await api.inject(base + "/agachamento-livre/image")).statusCode,
-    404,
-  );
+test("agachamento livre com galeria e sem vídeo", async () => {
+  const e = (await api.inject(base + "/agachamento-livre")).json();
+  assert.deepEqual(e.image, e.images[0]);
+  assert.equal(e.animation, null);
+  assert.equal(e.category, "home");
+  for (const image of e.images) {
+    assert.equal(image.width, 1254);
+    assert.equal(image.height, 1254);
+  }
 });
 
 test("puxada: galeria PNG, filtros, vídeo e índice inválido", async () => {
@@ -153,6 +153,7 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
     ["elevacao-de-pernas-no-banco", 2],
     ["elevacao-frontal-com-halteres", 3],
     ["triceps-frances-sentado", 3],
+    ["agachamento-livre", 3],
   ]) {
     const exercise = (await api.inject(base + "/" + id)).json();
     const frames = exercise.images ?? [exercise.image];
@@ -168,7 +169,7 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
       (await api.inject(frames[0].url)).rawPayload,
     );
   }
-  assert.equal(seen.size, 9);
+  assert.equal(seen.size, 12);
 });
 test("rosca concentrada permite busca parcial", async () => {
   const e = (await api.inject(base + "/rosca-concentrada")).json();

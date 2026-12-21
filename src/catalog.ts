@@ -130,7 +130,11 @@ export const catalog = [
     category: "home",
     equipment: ["bodyweight"],
     primaryMuscles: ["quadriceps", "glutes"],
-    image: null,
+    ...gallery("agachamento-livre", [
+      ["Em pé com os braços ao lado do corpo", 1254],
+      ["Descida com quadris e joelhos parcialmente flexionados", 1254],
+      ["Posição baixa com os quadris abaixo da linha dos joelhos", 1254],
+    ]),
     animation: null,
   },
   {
