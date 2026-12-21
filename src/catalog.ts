@@ -1,0 +1,38 @@
+export const catalog = [
+  {
+    id: "triceps-corda",
+    name: "Tríceps corda",
+    englishName: "Rope pushdown",
+    category: "gym",
+    equipment: ["cable", "rope"],
+    primaryMuscles: ["triceps"],
+    animation: null,
+  },
+  {
+    id: "rosca-martelo",
+    name: "Rosca martelo",
+    englishName: "Hammer curl",
+    category: "gym",
+    equipment: ["dumbbell"],
+    primaryMuscles: ["brachialis", "brachioradialis", "biceps"],
+    animation: null,
+  },
+  {
+    id: "flexao",
+    name: "Flexão de braços",
+    englishName: "Push-up",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["chest", "triceps"],
+    animation: null,
+  },
+  {
+    id: "agachamento-livre",
+    name: "Agachamento livre",
+    englishName: "Bodyweight squat",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    animation: null,
+  },
+];

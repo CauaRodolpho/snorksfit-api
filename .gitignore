@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env*
+*.log
+*.png
+*.jpg
+*.webp
+*.gif
+*.mp4
+*.webm
+*.blend*
+*.glb
