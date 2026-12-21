@@ -39,6 +39,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       "puxada-alta-com-triangulo",
       "remada-cavalinho",
       "rosca-concentrada",
+      "supino-com-halteres",
       "supino-inclinado-com-halteres",
       "triceps-corda",
       "triceps-frances-sentado",
@@ -217,22 +218,23 @@ test("remada cavalinho com três posições e vídeo MP4", async () => {
   assert.equal(video.statusCode, 206);
   assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
 });
-test("supino inclinado com três posições e vídeo MP4", async () => {
-  const id = "supino-inclinado-com-halteres";
-  const e = (await api.inject(base + "/" + id)).json();
-  assert.equal(e.images.length, 3);
-  assert.equal(e.image.url, e.images[0].url);
-  const frames = new Set();
-  for (const image of e.images) {
-    const r = await api.inject(image.url);
-    assert.equal(r.headers["content-type"], "image/webp");
-    frames.add(r.rawPayload.toString("base64"));
-  }
-  assert.equal(frames.size, 3);
-  const video = await api.inject({url:e.animation.url,headers:{range:"bytes=0-31"}});
-  assert.equal(video.statusCode, 206);
-  assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
-});
+for (const id of ["supino-inclinado-com-halteres", "supino-com-halteres"]) {
+  test(id + " com três imagens e vídeo MP4", async () => {
+    const e = (await api.inject(base + "/" + id)).json();
+    assert.equal(e.images.length, 3);
+    assert.equal(e.image.url, e.images[0].url);
+    const frames = new Set();
+    for (const image of e.images) {
+      const r = await api.inject(image.url);
+      assert.equal(r.headers["content-type"], "image/webp");
+      frames.add(r.rawPayload.toString("base64"));
+    }
+    assert.equal(frames.size, 3);
+    const video = await api.inject({url:e.animation.url,headers:{range:"bytes=0-31"}});
+    assert.equal(video.statusCode, 206);
+    assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
+  });
+}
 test("crossover na polia com três posições e vídeo MP4", async () => {
   const id = "crossover-na-polia";
   const e = (await api.inject(base + "/" + id)).json();

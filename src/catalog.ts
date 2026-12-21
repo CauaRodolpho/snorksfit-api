@@ -289,4 +289,25 @@ export const catalog = [
       alt: "Tríceps francês sentado com o halter descendo atrás da cabeça e voltando ao alto",
     },
   },
+  {
+    id: "supino-com-halteres",
+    name: "Supino com halteres",
+    englishName: "Dumbbell bench press",
+    category: "gym",
+    equipment: ["dumbbell", "bench"],
+    primaryMuscles: ["chest"],
+    ...gallery("supino-com-halteres", [
+      ["Halteres acima do peito com os braços estendidos", 1024],
+      ["Cotovelos flexionados e halteres ao lado do peito", 1024],
+      ["Variação da posição baixa com os halteres mais afastados", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/supino-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Supino com halteres descendo ao lado do peito e retornando ao alto",
+    },
+  },
 ];
