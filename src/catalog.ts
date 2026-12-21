@@ -505,4 +505,18 @@ export const catalog = [
     ]),
     animation: null,
   },
+  {
+    id: "remada-baixa-na-polia",
+    name: "Remada baixa na polia",
+    englishName: "Seated cable row",
+    category: "gym",
+    equipment: ["cable", "triangle-handle"],
+    primaryMuscles: ["lats", "rhomboids", "trapezius"],
+    ...gallery("remada-baixa-na-polia", [
+      ["Atleta sentado com os pés apoiados e os braços estendidos à frente", 1024],
+      ["Cotovelos flexionados durante a puxada do cabo", 1024],
+      ["Puxador junto ao abdômen e cotovelos recuados", 1024],
+    ]),
+    animation: null,
+  },
 ];
