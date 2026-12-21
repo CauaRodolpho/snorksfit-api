@@ -317,4 +317,25 @@ export const catalog = [
       alt: "Supino com halteres descendo ao lado do peito e retornando ao alto",
     },
   },
+  {
+    id: "triceps-na-polia-com-barra-reta",
+    name: "Tríceps na polia com barra reta",
+    englishName: "Straight bar triceps pushdown",
+    category: "gym",
+    equipment: ["cable", "straight-bar"],
+    primaryMuscles: ["triceps"],
+    ...gallery("triceps-na-polia-com-barra-reta", [
+      ["Cotovelos flexionados com a barra à frente do abdômen", 1024],
+      ["Barra na altura da cintura durante a extensão dos cotovelos", 1024],
+      ["Braços estendidos com a barra à frente das coxas", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/triceps-na-polia-com-barra-reta/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Tríceps na polia com a barra reta descendo até as coxas e voltando ao abdômen",
+    },
+  },
 ];

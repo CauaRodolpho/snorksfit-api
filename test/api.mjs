@@ -44,6 +44,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
       "supino-inclinado-com-halteres",
       "triceps-corda",
       "triceps-frances-sentado",
+      "triceps-na-polia-com-barra-reta",
     ],
   );
 });
@@ -219,7 +220,12 @@ test("remada cavalinho com três posições e vídeo MP4", async () => {
   assert.equal(video.statusCode, 206);
   assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
 });
-for (const id of ["supino-inclinado-com-halteres", "supino-com-halteres", "elevacao-frontal-com-halteres"]) {
+for (const id of [
+  "supino-inclinado-com-halteres",
+  "supino-com-halteres",
+  "elevacao-frontal-com-halteres",
+  "triceps-na-polia-com-barra-reta",
+]) {
   test(id + " com três imagens e vídeo MP4", async () => {
     const e = (await api.inject(base + "/" + id)).json();
     assert.equal(e.images.length, 3);
