@@ -1,6 +1,6 @@
 # SnorksFit API
 
-Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os quatro registros iniciais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
+Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os cinco registros iniciais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
 
 ## Executar localmente
 
@@ -37,12 +37,20 @@ console.log(exercise.name)
 
 O campo `animation` vale `null` em todos os registros. O aplicativo consumidor deve ocultar o player enquanto não houver mídia disponível.
 
-Nos protótipos de animação feitos separadamente com Blender e Python, utilizamos o modelo masculino da biblioteca [ecorche-body 0.3.2](https://www.npmjs.com/package/ecorche-body/v/0.3.2), de Aygun Alp Kagan. A base corporal e os pesos vêm do MakeHuman (CC0). O mapa muscular deriva de Z-Anatomy / BodyParts3D ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Adaptamos poses, roupas, equipamentos e acabamento visual. A biblioteca não é uma dependência da API. Este repositório não distribui os modelos, imagens ou vídeos.
+Nos protótipos de animação feitos separadamente com Blender e Python, utilizamos o modelo masculino da biblioteca [ecorche-body 0.3.2](https://www.npmjs.com/package/ecorche-body/v/0.3.2), de Aygun Alp Kagan. A base corporal e os pesos vêm do MakeHuman (CC0). O mapa muscular deriva de Z-Anatomy / BodyParts3D ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). Adaptamos poses, roupas, equipamentos e acabamento visual. A biblioteca não é uma dependência da API. Os modelos e vídeos desses protótipos permanecem fora do repositório.
 
 ## Desenvolvimento
 
 Cauã Rodolpho definiu a proposta, os exercícios iniciais e a direção visual. O ChatGPT/Codex auxiliou na implementação da API, nos testes e na criação dos protótipos 3D. A licença MIT cobre o código original desta API. Recursos externos mantêm suas licenças.
 
-Para contribuir, adicione um ID único ao catálogo, mantenha a mídia nula nesta etapa e rode os testes antes de abrir um pull request. O fluxo do GitHub Actions repete a verificação em pushes e pull requests.
+Para contribuir, adicione um ID único ao catálogo, documente a origem de qualquer ilustração e rode os testes antes de abrir um pull request. O fluxo do GitHub Actions repete a verificação em pushes e pull requests.
 
 Próximas etapas incluem ampliar o catálogo, revisar as instruções de execução, integrar PostgreSQL com Prisma e hospedar as animações aprovadas separadamente. Antes da abertura do serviço ao público, configurar limites de requisições e acesso de aplicativos web.
+
+## Agachamento com barra
+
+<img src="assets/agachamento-com-barra.webp" width="400" alt="Posição inicial do agachamento com barra">
+
+Ilustração fornecida por Cauã Rodolpho. A licença MIT do código não abrange essa imagem. A ficha mostra a posição inicial do exercício. Para manter as proporções, exiba a imagem inteira em um quadro quadrado usando `object-fit: contain`.
+
+A listagem e a ficha individual retornam `image` com URL relativa à origem da API, texto alternativo, largura e altura. Quando esse campo for nulo, oculte a ilustração. Para consultar o arquivo diretamente, use `GET /api/v1/exercises/agachamento-com-barra/image`. Ao instalar a API, preserve a pasta assets ao lado de dist.

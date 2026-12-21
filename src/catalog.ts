@@ -6,6 +6,7 @@ export const catalog = [
     category: "gym",
     equipment: ["cable", "rope"],
     primaryMuscles: ["triceps"],
+    image: null,
     animation: null,
   },
   {
@@ -15,6 +16,7 @@ export const catalog = [
     category: "gym",
     equipment: ["dumbbell"],
     primaryMuscles: ["brachialis", "brachioradialis", "biceps"],
+    image: null,
     animation: null,
   },
   {
@@ -24,6 +26,7 @@ export const catalog = [
     category: "home",
     equipment: ["bodyweight"],
     primaryMuscles: ["chest", "triceps"],
+    image: null,
     animation: null,
   },
   {
@@ -33,6 +36,22 @@ export const catalog = [
     category: "home",
     equipment: ["bodyweight"],
     primaryMuscles: ["quadriceps", "glutes"],
+    image: null,
+    animation: null,
+  },
+  {
+    id: "agachamento-com-barra",
+    name: "Agachamento com barra",
+    englishName: "Barbell back squat",
+    category: "gym",
+    equipment: ["barbell"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    image: {
+      url: "/api/v1/exercises/agachamento-com-barra/image",
+      alt: "Posição inicial do agachamento com a barra apoiada na parte superior das costas",
+      width: 1024,
+      height: 1024,
+    },
     animation: null,
   },
 ];

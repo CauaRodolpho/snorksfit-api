@@ -25,7 +25,24 @@ test("filtros combinados e busca sem acentos", async () =>
       .items.map((x) => x.id),
     ["flexao"],
   ));
-test("sem mídia", async () => {
+test("sem animações", async () => {
   const { items } = (await api.inject(base)).json();
   assert.ok(items.length > 0 && items.every((e) => e.animation === null));
+});
+test("ilustração do agachamento com barra", async () => {
+  const entry = (await api.inject(base + "/agachamento-com-barra")).json();
+  const image = await api.inject(entry.image.url);
+  assert.equal(image.statusCode, 200);
+  assert.equal(image.headers["content-type"], "image/webp");
+  assert.equal(image.rawPayload.toString("ascii", 8, 12), "WEBP");
+});
+test("agachamento livre continua sem imagem", async () => {
+  assert.equal(
+    (await api.inject(base + "/agachamento-livre")).json().image,
+    null,
+  );
+  assert.equal(
+    (await api.inject(base + "/agachamento-livre/image")).statusCode,
+    404,
+  );
 });

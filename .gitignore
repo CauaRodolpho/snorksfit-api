@@ -10,3 +10,4 @@ dist/
 *.webm
 *.blend*
 *.glb
+!assets/*.webp
