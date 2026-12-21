@@ -75,6 +75,7 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Supino inclinado com halteres | [Posição baixa](assets/supino-inclinado-com-halteres-1.webp) · [Variação](assets/supino-inclinado-com-halteres-2.webp) · [Topo](assets/supino-inclinado-com-halteres-3.webp) | [MP4 quadrado](assets/supino-inclinado-com-halteres.mp4) |
 | Remada cavalinho | [Início](assets/remada-cavalinho-1.webp) · [Meio](assets/remada-cavalinho-2.webp) · [Final](assets/remada-cavalinho-3.webp) | [MP4 quadrado](assets/remada-cavalinho.mp4) |
 | Tríceps corda | [Início](assets/triceps-corda-1.webp) · [Meio](assets/triceps-corda-2.webp) · [Final](assets/triceps-corda-3.webp) | [MP4 quadrado](assets/triceps-corda.mp4) |
+| Tríceps francês sentado com halter | [Início](assets/triceps-frances-sentado-1.webp) · [Descida](assets/triceps-frances-sentado-2.webp) · [Posição baixa](assets/triceps-frances-sentado-3.webp) | Pendente |
 | Afundo com barra | [Posição baixa](assets/afundo-com-barra.webp) | [MP4 quadrado](assets/afundo-com-barra.mp4) |
 | Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
 

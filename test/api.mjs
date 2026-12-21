@@ -143,6 +143,7 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
     ["afundo-com-barra", 1],
     ["elevacao-de-pernas-no-banco", 2],
     ["elevacao-frontal-com-halteres", 3],
+    ["triceps-frances-sentado", 3],
   ]) {
     const exercise = (await api.inject(base + "/" + id)).json();
     const frames = exercise.images ?? [exercise.image];
@@ -158,7 +159,7 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
       (await api.inject(frames[0].url)).rawPayload,
     );
   }
-  assert.equal(seen.size, 6);
+  assert.equal(seen.size, 9);
 });
 test("rosca concentrada permite busca parcial", async () => {
   const e = (await api.inject(base + "/rosca-concentrada")).json();

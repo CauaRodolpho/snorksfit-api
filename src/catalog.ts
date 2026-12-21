@@ -268,4 +268,18 @@ export const catalog = [
       alt: "Crossover na polia com abertura e fechamento dos braços",
     },
   },
+  {
+    id: "triceps-frances-sentado",
+    name: "Tríceps francês sentado com halter",
+    englishName: "Seated overhead dumbbell triceps extension",
+    category: "gym",
+    equipment: ["dumbbell", "bench"],
+    primaryMuscles: ["triceps"],
+    ...gallery("triceps-frances-sentado", [
+      ["Braços estendidos com o halter acima da cabeça", 1024],
+      ["Cotovelos parcialmente flexionados durante a descida do halter", 1024],
+      ["Cotovelos flexionados com o halter atrás da cabeça", 1024],
+    ]),
+    animation: null,
+  },
 ];
