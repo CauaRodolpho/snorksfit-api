@@ -450,4 +450,18 @@ export const catalog = [
     ]),
     animation: null,
   },
+  {
+    id: "remada-sentada-na-maquina",
+    name: "Remada sentada na máquina",
+    englishName: "Seated machine row",
+    category: "gym",
+    equipment: ["seated-row-machine"],
+    primaryMuscles: ["lats", "rhomboids", "trapezius"],
+    ...gallery("remada-sentada-na-maquina", [
+      ["Atleta sentado com os braços estendidos segurando os puxadores", 1024],
+      ["Cotovelos flexionados durante a puxada em direção ao tronco", 1024],
+      ["Puxadores próximos ao tronco com os cotovelos recuados", 1024],
+    ]),
+    animation: null,
+  },
 ];
