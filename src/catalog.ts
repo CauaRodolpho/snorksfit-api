@@ -172,7 +172,14 @@ export const catalog = [
       ["Halteres à frente das coxas", 1024],
       ["Halteres elevados à altura dos ombros", 1024],
     ]),
-    animation: null,
+    animation: {
+      url: "/api/v1/exercises/elevacao-frontal-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Elevação frontal com halteres até a altura dos ombros e retorno às coxas",
+    },
   },
   {
     id: "rosca-concentrada",

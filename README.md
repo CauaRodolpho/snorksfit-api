@@ -71,6 +71,7 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 
 | Exercício | Imagens | Vídeo |
 | --- | --- | --- |
+| Elevação frontal com halteres | [Início](assets/elevacao-frontal-com-halteres-1.webp) · [À frente das coxas](assets/elevacao-frontal-com-halteres-2.webp) · [Topo](assets/elevacao-frontal-com-halteres-3.webp) | [MP4 quadrado](assets/elevacao-frontal-com-halteres.mp4) |
 | Crossover na polia | [Abertura](assets/crossover-na-polia-1.webp) · [Aproximação](assets/crossover-na-polia-2.webp) · [Fechamento](assets/crossover-na-polia-3.webp) | [MP4 quadrado](assets/crossover-na-polia.mp4) |
 | Supino com halteres | [Topo](assets/supino-com-halteres-1.webp) · [Posição baixa](assets/supino-com-halteres-2.webp) · [Variação](assets/supino-com-halteres-3.webp) | [MP4 quadrado](assets/supino-com-halteres.mp4) |
 | Supino inclinado com halteres | [Posição baixa](assets/supino-inclinado-com-halteres-1.webp) · [Variação](assets/supino-inclinado-com-halteres-2.webp) · [Topo](assets/supino-inclinado-com-halteres-3.webp) | [MP4 quadrado](assets/supino-inclinado-com-halteres.mp4) |
@@ -80,4 +81,4 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Afundo com barra | [Posição baixa](assets/afundo-com-barra.webp) | [MP4 quadrado](assets/afundo-com-barra.mp4) |
 | Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
 
-Cauã forneceu as ilustrações e os vídeos. O vídeo de tríceps corda foi gerado com Gemini. Os sete vídeos quadrados têm quatro segundos e não incluem áudio. No crossover, o fechamento reproduz a abertura em sentido inverso. No supino inclinado, a subida usa a descida invertida. No afundo, a volta reproduz a descida em sentido inverso para completar o ciclo. As imagens do abdominal não mostram o assento.
+Cauã forneceu as ilustrações e os vídeos. O vídeo de tríceps corda foi gerado com Gemini. Os oito vídeos quadrados têm quatro segundos e não incluem áudio. No crossover, o fechamento reproduz a abertura em sentido inverso. No supino inclinado, a subida usa a descida invertida. No afundo, a volta reproduz a descida em sentido inverso para completar o ciclo. As imagens do abdominal não mostram o assento.
