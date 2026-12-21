@@ -437,4 +437,17 @@ export const catalog = [
       alt: "Desenvolvimento sentado com elevação parcial dos halteres e retorno à posição inicial",
     },
   },
+  {
+    id: "ponte-de-gluteos",
+    name: "Ponte de glúteos (elevação pélvica no solo)",
+    englishName: "Bodyweight glute bridge",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["glutes"],
+    ...gallery("ponte-de-gluteos", [
+      ["Deitado de costas com os joelhos dobrados e os pés apoiados no chão", 1254],
+      ["Quadril elevado com os ombros e os pés apoiados no chão", 1254],
+    ]),
+    animation: null,
+  },
 ];
