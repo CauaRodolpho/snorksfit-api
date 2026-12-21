@@ -71,9 +71,10 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 
 | Exercício | Imagens | Vídeo |
 | --- | --- | --- |
+| Supino inclinado com halteres | [Posição baixa](assets/supino-inclinado-com-halteres-1.webp) · [Variação](assets/supino-inclinado-com-halteres-2.webp) · [Topo](assets/supino-inclinado-com-halteres-3.webp) | [MP4 quadrado](assets/supino-inclinado-com-halteres.mp4) |
 | Remada cavalinho | [Início](assets/remada-cavalinho-1.webp) · [Meio](assets/remada-cavalinho-2.webp) · [Final](assets/remada-cavalinho-3.webp) | [MP4 quadrado](assets/remada-cavalinho.mp4) |
 | Tríceps corda | [Início](assets/triceps-corda-1.webp) · [Meio](assets/triceps-corda-2.webp) · [Final](assets/triceps-corda-3.webp) | [MP4 quadrado](assets/triceps-corda.mp4) |
 | Afundo com barra | [Posição baixa](assets/afundo-com-barra.webp) | [MP4 quadrado](assets/afundo-com-barra.mp4) |
 | Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
 
-Cauã forneceu as ilustrações e os vídeos. O vídeo de tríceps foi gerado com Gemini. Os três vídeos quadrados têm quatro segundos e não incluem áudio. No afundo, a volta reproduz a descida em sentido inverso para completar o ciclo. As imagens do abdominal não mostram o assento.
+Cauã forneceu as ilustrações e os vídeos. O vídeo de tríceps foi gerado com Gemini. Os quatro vídeos quadrados têm quatro segundos e não incluem áudio. No supino, a subida usa a descida invertida. No afundo, a volta reproduz a descida em sentido inverso para completar o ciclo. As imagens do abdominal não mostram o assento.

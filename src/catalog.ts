@@ -226,4 +226,25 @@ export const catalog = [
       alt: "Remada cavalinho com elevação da barra até o abdômen e retorno",
     },
   },
+  {
+    id: "supino-inclinado-com-halteres",
+    name: "Supino inclinado com halteres",
+    englishName: "Incline dumbbell bench press",
+    category: "gym",
+    equipment: ["dumbbell", "incline-bench"],
+    primaryMuscles: ["chest"],
+    ...gallery("supino-inclinado-com-halteres", [
+      ["Halteres ao lado do peito com os cotovelos flexionados", 1024],
+      ["Variação da posição baixa com os halteres em outro ângulo", 1024],
+      ["Braços estendidos e halteres acima do peito", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/supino-inclinado-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Supino inclinado com halteres subindo e descendo sobre o peito",
+    },
+  },
 ];
