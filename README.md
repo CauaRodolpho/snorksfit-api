@@ -80,6 +80,7 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Face pull na polia com corda | [Início](assets/face-pull-1.webp) · [Puxada](assets/face-pull-2.webp) · [Final](assets/face-pull-3.webp) | [MP4 quadrado](assets/face-pull.mp4) |
 | Remada cavalinho | [Início](assets/remada-cavalinho-1.webp) · [Meio](assets/remada-cavalinho-2.webp) · [Final](assets/remada-cavalinho-3.webp) | [MP4 quadrado](assets/remada-cavalinho.mp4) |
 | Remada sentada na máquina | [Início](assets/remada-sentada-na-maquina-1.webp) · [Puxada](assets/remada-sentada-na-maquina-2.webp) · [Final](assets/remada-sentada-na-maquina-3.webp) | Pendente |
+| Barra fixa com pegada aberta | [Suspensão](assets/barra-fixa-pegada-aberta-1.webp) · [Subida](assets/barra-fixa-pegada-aberta-2.webp) · [Topo](assets/barra-fixa-pegada-aberta-3.webp) | Pendente |
 | Rosca direta com halteres | [Início](assets/rosca-direta-com-halteres-1.webp) · [Subida](assets/rosca-direta-com-halteres-2.webp) · [Topo](assets/rosca-direta-com-halteres-3.webp) | [MP4 quadrado](assets/rosca-direta-com-halteres.mp4) |
 | Rosca martelo | [Início](assets/rosca-martelo-1.webp) · [Subida](assets/rosca-martelo-2.webp) · [Topo](assets/rosca-martelo-3.webp) | [MP4 quadrado](assets/rosca-martelo.mp4) |
 | Tríceps na polia com barra reta | [Início](assets/triceps-na-polia-com-barra-reta-1.webp) · [Descida](assets/triceps-na-polia-com-barra-reta-2.webp) · [Extensão](assets/triceps-na-polia-com-barra-reta-3.webp) | [MP4 quadrado](assets/triceps-na-polia-com-barra-reta.mp4) |

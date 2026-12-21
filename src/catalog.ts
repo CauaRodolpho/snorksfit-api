@@ -464,4 +464,18 @@ export const catalog = [
     ]),
     animation: null,
   },
+  {
+    id: "barra-fixa-pegada-aberta",
+    name: "Barra fixa com pegada aberta",
+    englishName: "Wide-grip pull-up",
+    category: "gym",
+    equipment: ["pull-up-bar", "bodyweight"],
+    primaryMuscles: ["lats"],
+    ...gallery("barra-fixa-pegada-aberta", [
+      ["Corpo suspenso com os braços estendidos e as mãos afastadas", 1024],
+      ["Cotovelos flexionados e rosto próximo à barra", 1024],
+      ["Posição alta com o queixo na altura da barra", 1024],
+    ]),
+    animation: null,
+  },
 ];
