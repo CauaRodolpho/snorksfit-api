@@ -1,6 +1,6 @@
 # SnorksFit API
 
-Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os seis registros atuais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
+Catálogo aberto de exercícios de casa e academia para o SnorksLife e outros aplicativos. Esta primeira versão oferece consultas em JSON com Node.js, TypeScript e Fastify. Os sete registros atuais ficam em `src/catalog.ts`. A API é somente leitura e roda sem banco ou chave externa.
 
 ## Executar localmente
 
@@ -60,3 +60,7 @@ A listagem e a ficha individual retornam `image` com URL relativa à origem da A
 Vídeo MP4 fornecido por Cauã Rodolpho: 1280×720, aproximadamente 4 segundos. O banco não aparece na animação; o nome segue o arquivo enviado. A inclusão é ilustrativa e não constitui revisão profissional da execução. A licença MIT do código não abrange automaticamente este vídeo.
 
 Ficha: `GET /api/v1/exercises/elevacao-de-pernas-no-banco`. Vídeo: `GET /api/v1/exercises/elevacao-de-pernas-no-banco/animation`. O endpoint aceita Range para reprodução e busca. Preserve `assets` junto de `dist` ao publicar. No consumidor, use `<video controls playsinline preload="metadata">` e resolva a URL em relação à origem da API.
+
+## Puxada alta com triângulo
+
+Ficha `GET /api/v1/exercises/puxada-alta-com-triangulo`, com três imagens PNG originais em `images` e vídeo MP4 em `animation` (1920×1080, aproximadamente 4 segundos). O campo `image` mantém a imagem principal para compatibilidade. A imagem principal também está em `/image`; a galeria usa `/images/1`, `/images/2` e `/images/3`. Vídeo em `/animation`, com suporte a Range. Todos os caminhos são relativos à origem da API. Arquivos fornecidos pelo responsável; a licença MIT do código não se estende automaticamente às mídias. Imagens ilustrativas, sem certificação de técnica.

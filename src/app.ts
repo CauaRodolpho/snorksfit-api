@@ -71,14 +71,16 @@ export async function buildApp() {
     "/api/v1/exercises/:id/image",
     {
       schema: {
-        summary: "Ilustração WebP do exercício",
-        produces: ["image/webp"],
+        summary: "Imagem principal do exercício",
+        produces: ["image/webp", "image/png"],
       },
     },
     async (req, reply) => {
       const exercise = catalog.find((e) => e.id === req.params.id);
       if (!exercise?.image)
         return reply.code(404).send({ error: "Imagem indisponível" });
+      if ('images' in exercise && exercise.images)
+        return reply.type('image/png').header('Cache-Control', 'public, max-age=3600').send(await readFile(new URL('../assets/' + exercise.id + '-1.png', import.meta.url)));
       const bytes = await readFile(
         new URL("../assets/" + exercise.id + ".webp", import.meta.url),
       );
@@ -86,6 +88,19 @@ export async function buildApp() {
         .type("image/webp")
         .header("Cache-Control", "public, max-age=3600")
         .send(bytes);
+    },
+  );
+  api.get<{ Params: { id: string; index: string } }>(
+    "/api/v1/exercises/:id/images/:index",
+    { schema: { summary: "Imagem da galeria do exercício", produces: ["image/png"] } },
+    async (req, reply) => {
+      const exercise = catalog.find(e => e.id === req.params.id);
+      if (!exercise || !('images' in exercise) || !exercise.images || !/^[1-9]\d*$/.test(req.params.index))
+        return reply.code(404).send({ error: 'Imagem indisponível' });
+      const index = Number(req.params.index);
+      if (!Number.isSafeInteger(index) || index > exercise.images.length)
+        return reply.code(404).send({ error: 'Imagem indisponível' });
+      return reply.type('image/png').header('Cache-Control', 'public, max-age=3600').send(await readFile(new URL('../assets/' + exercise.id + '-' + index + '.png', import.meta.url)));
     },
   );
   api.get<{ Params: { id: string } }>(

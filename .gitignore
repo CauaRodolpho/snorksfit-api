@@ -12,3 +12,6 @@ dist/
 *.glb
 !assets/*.webp
 !assets/elevacao-de-pernas-no-banco.mp4
+
+!assets/puxada-alta-com-triangulo*.png
+!assets/puxada-alta-com-triangulo.mp4

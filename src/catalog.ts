@@ -1,4 +1,51 @@
 export const catalog = [
+{
+  "id": "puxada-alta-com-triangulo",
+  "name": "Puxada alta com triângulo",
+  "englishName": "Close-grip lat pulldown",
+  "category": "gym",
+  "equipment": [
+    "cable",
+    "triangle-handle"
+  ],
+  "primaryMuscles": [
+    "lats"
+  ],
+  "image": {
+    "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
+    "alt": "Puxada alta com triângulo com os braços elevados",
+    "width": 1254,
+    "height": 1254
+  },
+  "images": [
+    {
+      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/1",
+      "alt": "Puxada alta com triângulo com os braços elevados",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/2",
+      "alt": "Puxada alta com triângulo com o puxador próximo ao peito, vista 1",
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "url": "/api/v1/exercises/puxada-alta-com-triangulo/images/3",
+      "alt": "Puxada alta com triângulo com o puxador próximo ao peito, vista 2",
+      "width": 1254,
+      "height": 1254
+    }
+  ],
+  "animation": {
+    "url": "/api/v1/exercises/puxada-alta-com-triangulo/animation",
+    "mimeType": "video/mp4",
+    "width": 1920,
+    "height": 1080,
+    "durationSeconds": 4.011,
+    "alt": "Animação de puxada alta com triângulo em uma máquina de cabos."
+  }
+},
   {
     id: "elevacao-de-pernas-no-banco",
     name: "Elevação de pernas no banco",
