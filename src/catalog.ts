@@ -412,4 +412,25 @@ export const catalog = [
       alt: "Elevação lateral dos dois halteres e retorno ao lado das coxas",
     },
   },
+  {
+    id: "desenvolvimento-com-halteres",
+    name: "Desenvolvimento com halteres sentado",
+    englishName: "Seated dumbbell shoulder press",
+    category: "gym",
+    equipment: ["dumbbell", "bench"],
+    primaryMuscles: ["anterior-deltoids", "lateral-deltoids"],
+    ...gallery("desenvolvimento-com-halteres", [
+      ["Atleta sentado com os halteres ao lado da cabeça e cotovelos flexionados", 1024],
+      ["Halteres em subida com os cotovelos na altura dos ombros", 1024],
+      ["Halteres acima da cabeça com os cotovelos ainda flexionados", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/desenvolvimento-com-halteres/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Desenvolvimento sentado com elevação parcial dos halteres e retorno à posição inicial",
+    },
+  },
 ];

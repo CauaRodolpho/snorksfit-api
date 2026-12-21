@@ -35,6 +35,7 @@ test("animação cadastrada e demais exercícios sem mídia inventada", async ()
     [
       "afundo-com-barra",
       "crossover-na-polia",
+      "desenvolvimento-com-halteres",
       "elevacao-de-pernas-no-banco",
       "elevacao-frontal-com-halteres",
       "elevacao-lateral-com-halteres",
@@ -225,6 +226,7 @@ test("remada cavalinho com três posições e vídeo MP4", async () => {
   assert.equal(video.rawPayload.toString("ascii",4,8), "ftyp");
 });
 for (const id of [
+  "desenvolvimento-com-halteres",
   "elevacao-lateral-com-halteres",
   "face-pull",
   "rosca-direta-com-halteres",
