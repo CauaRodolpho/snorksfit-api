@@ -99,8 +99,19 @@ export const catalog = [
     category: "gym",
     equipment: ["dumbbell"],
     primaryMuscles: ["brachialis", "brachioradialis", "biceps"],
-    image: null,
-    animation: null,
+    ...gallery("rosca-martelo", [
+      ["Braços estendidos e halteres ao lado das coxas", 1024],
+      ["Cotovelos parcialmente flexionados com os halteres em subida", 1024],
+      ["Cotovelos flexionados e halteres próximos aos ombros", 1024],
+    ]),
+    animation: {
+      url: "/api/v1/exercises/rosca-martelo/animation",
+      mimeType: "video/mp4",
+      width: 1080,
+      height: 1080,
+      durationSeconds: 4,
+      alt: "Rosca martelo com elevação simultânea dos halteres e retorno à posição inicial",
+    },
   },
   {
     id: "flexao",
