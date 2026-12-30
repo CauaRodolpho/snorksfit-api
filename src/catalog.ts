@@ -154,6 +154,34 @@ export const catalog = [
   },
 
   {
+    id: "agachamento-lateral-alternado",
+    name: "Agachamento lateral alternado",
+    englishName: "Alternating lateral squat",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    ...gallery("agachamento-lateral-alternado", [
+      ["Agachamento central com os pés afastados e as mãos unidas", 1254],
+      ["Peso sobre a perna esquerda flexionada e perna direita estendida", 1254],
+      ["Peso sobre a perna direita flexionada e perna esquerda estendida", 1254],
+    ]),
+    animation: null,
+  },
+  {
+    id: "agachamento-com-salto",
+    name: "Agachamento com salto",
+    englishName: "Jump squat",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    ...gallery("agachamento-com-salto", [
+      ["Em pé com as mãos unidas à frente do peito", 1254],
+      ["Quadris e joelhos flexionados na preparação para o salto", 1254],
+      ["Salto com as pernas estendidas e os pés fora do chão", 1254],
+    ]),
+    animation: null,
+  },
+  {
     id: "afundo-livre",
     name: "Afundo livre",
     englishName: "Bodyweight lunge",
