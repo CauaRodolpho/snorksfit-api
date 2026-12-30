@@ -97,6 +97,9 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Agachamento lateral alternado | [Centro](assets/agachamento-lateral-alternado-1.webp) · [Esquerda](assets/agachamento-lateral-alternado-2.webp) · [Direita](assets/agachamento-lateral-alternado-3.webp) | Pendente |
 | Agachamento com salto | [Em pé](assets/agachamento-com-salto-1.webp) · [Agachamento](assets/agachamento-com-salto-2.webp) · [Salto](assets/agachamento-com-salto-3.webp) | Pendente |
 | Afundo livre | [Em pé](assets/afundo-livre-1.webp) · [Passada](assets/afundo-livre-2.webp) · [Posição baixa](assets/afundo-livre-3.webp) | Pendente |
+| Ponte de glúteos unilateral | [Início](assets/ponte-de-gluteos-unilateral-1.webp) · [Subida](assets/ponte-de-gluteos-unilateral-2.webp) · [Topo](assets/ponte-de-gluteos-unilateral-3.webp) | Pendente |
+| Elevação de panturrilha em pé na máquina | [Início](assets/panturrilha-em-pe-na-maquina-1.webp) · [Topo](assets/panturrilha-em-pe-na-maquina-2.webp) | Pendente |
+| Elevação de panturrilha em pé sem equipamento | [Início](assets/panturrilha-em-pe-livre-1.webp) · [Subida](assets/panturrilha-em-pe-livre-2.webp) · [Topo](assets/panturrilha-em-pe-livre-3.webp) | Pendente |
 | Ponte de glúteos | [Início](assets/ponte-de-gluteos-1.webp) · [Quadril elevado](assets/ponte-de-gluteos-2.webp) | Pendente |
 | Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
 

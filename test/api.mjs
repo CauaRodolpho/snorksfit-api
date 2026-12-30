@@ -157,6 +157,9 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
     ["agachamento-lateral-alternado", 3],
     ["agachamento-com-salto", 3],
     ["afundo-livre", 3],
+    ["ponte-de-gluteos-unilateral", 3],
+    ["panturrilha-em-pe-na-maquina", 2],
+    ["panturrilha-em-pe-livre", 3],
     ["ponte-de-gluteos", 2],
     ["barra-fixa-pegada-aberta", 3],
     ["remada-sentada-na-maquina", 3],
@@ -181,7 +184,7 @@ test("galerias WebP e afundo sem arquivos repetidos", async () => {
       (await api.inject(frames[0].url)).rawPayload,
     );
   }
-  assert.equal(seen.size, 46);
+  assert.equal(seen.size, 54);
 });
 test("rosca concentrada permite busca parcial", async () => {
   const e = (await api.inject(base + "/rosca-concentrada")).json();
