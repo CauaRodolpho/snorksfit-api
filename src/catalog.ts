@@ -154,6 +154,20 @@ export const catalog = [
   },
 
   {
+    id: "afundo-livre",
+    name: "Afundo livre",
+    englishName: "Bodyweight lunge",
+    category: "home",
+    equipment: ["bodyweight"],
+    primaryMuscles: ["quadriceps", "glutes"],
+    ...gallery("afundo-livre", [
+      ["Em pé com os braços ao lado do corpo", 1254],
+      ["Pernas afastadas em passada com o calcanhar de trás elevado", 1254],
+      ["Joelhos flexionados com o joelho de trás próximo ao chão", 1254],
+    ]),
+    animation: null,
+  },
+  {
     id: "afundo-com-barra",
     name: "Afundo com barra",
     englishName: "Barbell lunge",

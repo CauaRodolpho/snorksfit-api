@@ -94,6 +94,7 @@ Nos protótipos de animação feitos separadamente com Blender e Python, utiliza
 | Tríceps francês sentado com halter | [Início](assets/triceps-frances-sentado-1.webp) · [Descida](assets/triceps-frances-sentado-2.webp) · [Posição baixa](assets/triceps-frances-sentado-3.webp) | [MP4 quadrado](assets/triceps-frances-sentado.mp4) |
 | Afundo com barra | [Posição baixa](assets/afundo-com-barra.webp) | [MP4 quadrado](assets/afundo-com-barra.mp4) |
 | Agachamento livre | [Em pé](assets/agachamento-livre-1.webp) · [Descida](assets/agachamento-livre-2.webp) · [Posição baixa](assets/agachamento-livre-3.webp) | Pendente |
+| Afundo livre | [Em pé](assets/afundo-livre-1.webp) · [Passada](assets/afundo-livre-2.webp) · [Posição baixa](assets/afundo-livre-3.webp) | Pendente |
 | Ponte de glúteos | [Início](assets/ponte-de-gluteos-1.webp) · [Quadril elevado](assets/ponte-de-gluteos-2.webp) | Pendente |
 | Abdominal na polia | [Início](assets/abdominal-na-polia-1.webp) · [Flexão](assets/abdominal-na-polia-2.webp) | Pendente |
 
